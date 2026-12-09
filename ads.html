@@ -16,6 +16,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap"
       rel="stylesheet"
     />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
     <script src="./script.js" defer></script>
   </head>
@@ -25,7 +26,7 @@
 
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href="#top" aria-label="MoxyArt Studio home">
+        <a class="brand" href="index.html" aria-label="MoxyArt Studio home">
           <svg class="brand-mark" viewBox="0 0 256 256" aria-hidden="true">
             <path fill="currentColor" fill-rule="evenodd" d="M24 212 69 44h31l28 61 28-61h31l45 168h-37l-27-100.8-25 52.8h-30l-25-52.8-27 100.8H24Z M116 44h24l-12 28-12-28Z" />
           </svg>
@@ -33,7 +34,7 @@
         </a>
 
         <nav class="desktop-nav" aria-label="Main navigation">
-          <a href="#work">Work</a>
+          <a href="index.html#work">Work</a>
           <a href="#services">Services</a>
           <a href="ads.html" aria-current="page">Ads &amp; Commercials</a>
         </nav>
@@ -46,7 +47,7 @@
         </div>
 
         <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
-          <a href="#work">Work</a>
+          <a href="index.html#work">Work</a>
           <a href="#services">Services</a>
           <a href="ads.html" aria-current="page">Ads &amp; Commercials</a>
           <a href="#process">How it works</a>
@@ -79,7 +80,8 @@
             <a class="btn btn-cta btn-lg" href="https://calendar.app.google/xC5aTehPTgfjE6WX9" target="_blank" rel="noopener">Book My Free 20-Min Call <span class="btn-arrow" aria-hidden="true">→</span></a>
             <p class="fine-print">You see a 30-day plan before anything goes live.</p>
           </div>
-          <div class="logos">
+          <!-- Hidden until real client names/logos replace [Client N]. Remove hidden to show. -->
+          <div class="logos" hidden>
             <p class="logos-label">Trusted by world-class brands</p>
             <div class="logos-mask">
               <div class="logos-track">
@@ -179,20 +181,19 @@
         </div>
       </div>
 
-      <!-- PROOF: Gyuzo results, right under the hero. Replace every [bracket]
-           with a verified number before this goes live. Add more brands by
-           copying a .case card. -->
+      <!-- PROOF: same Gyuzo numbers as the homepage, approved by Gyuzo (Nov 2026). The owner quote .case
+           stays hidden until a real quote is approved; remove the hidden attribute then. -->
       <section class="proof container" id="proof" aria-labelledby="proof-title">
         <div class="section-top" data-reveal>
-          <h2 id="proof-title" class="title-mix">Real numbers, <span class="serif"><em>Trust the results</em></span></h2>
-          <p class="lead">we believe in data</p>
+          <h2 id="proof-title" class="title-mix">Results from one client, <span class="serif"><em>Gyuzo BBQ, March–September 2026</em></span></h2>
+          <p class="lead">Gyuzo’s own numbers, approved for publishing.</p>
         </div>
         <ul class="stats" data-reveal>
-          <li><strong class="stat-num">$[##]K</strong><span>in sales from our Gyuzo ads, [month]–[month] 2026</span></li>
-          <li><strong class="stat-num">[###]K</strong><span>views on Instagram, TikTok and Facebook</span></li>
-          <li><strong class="stat-num">4.8<span class="stat-star" aria-hidden="true">★</span></strong><span>Google rating from 1,058 reviews, Gyuzo West Nyack</span></li>
+          <li><strong class="stat-num">−36%</strong><span>cost per new guest, $11.84 → $7.54</span></li>
+          <li><strong class="stat-num">+70%</strong><span>new guests from ads, on 8% more spend</span></li>
+          <li><strong class="stat-num">1,932</strong><span>guests added to a list they can reach for free</span></li>
         </ul>
-        <figure class="case" data-reveal>
+        <figure class="case" data-reveal hidden>
           <p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
           <blockquote>“[Real words from the Gyuzo owner, with permission]”</blockquote>
           <figcaption><strong>[Owner name]</strong>, Owner, Gyuzo BBQ</figcaption>
@@ -214,8 +215,8 @@
            a still frame in media/posters/, and copy an existing card. -->
       
 
-      <!-- FINISHED CONTENT: showreel grows as it scrolls in, Reels float -->
-      <section class="reel container" aria-labelledby="reel-title">
+      <!-- FINISHED CONTENT: hidden until real Reels replace the [Reel · 9:16] boxes. Remove hidden to show. -->
+      <section class="reel container" aria-labelledby="reel-title" hidden>
         <div class="section-top" data-reveal>
           <div class="stack-sm">
             <p class="label">Finished content</p>
@@ -277,8 +278,6 @@
             </div>
           </div>
           <div class="svc-media" data-svc="media" style="--bg: linear-gradient(150deg, #ffb38a 0%, #ff9ec4 55%, #b8a6ff 100%)">
-            <span class="play play-md" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" /></svg></span>
-            <span class="media-ph bottom" data-svc="caption">[Social Media Management — example]</span>
           </div>
         </div>
       </section>
@@ -300,7 +299,7 @@
           <li data-reveal>
             <span class="step-num" aria-hidden="true">03</span>
             <h3>Launch &amp; report</h3>
-            <p>Receive your human-made designs within 3 business days. We will also run it, then show you the results every month.</p>
+            <p>We make your designs, run them, and show you what each new guest cost every month.</p>
           </li>
         </ol>
       </section>
