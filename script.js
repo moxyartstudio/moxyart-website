@@ -45,7 +45,7 @@ let lastHeroP = -1;
 onFrame(() => {
   const y = window.scrollY;
   header.classList.toggle('is-scrolled', y > 40);
-  if (reduceMotion) return;
+  if (reduceMotion || !hero) return;
   // 0 at the top, 1 once the hero has mostly scrolled away.
   const p = Math.min(Math.max(y / (hero.offsetHeight * 0.75), 0), 1);
   if (Math.abs(p - lastHeroP) < 0.001) return;
@@ -55,7 +55,7 @@ onFrame(() => {
 });
 
 // ---------- Hero: an extra color blob eases toward the pointer ----------
-if (finePointer && !reduceMotion) {
+if (finePointer && !reduceMotion && hero) {
   const cursorBlob = hero.querySelector('.cursor-blob');
   const aura = hero.querySelector('.aura');
   let tx = 0, ty = 0, cx = 0, cy = 0, running = false;
@@ -252,4 +252,61 @@ if (manifesto) {
       units.forEach((u, i) => u.classList.toggle('on', i < count));
     });
   }
+}
+
+// ---------- Client names switch the results panel below them ----------
+const clientButtons = document.querySelectorAll('[data-client]');
+const resultPanels = document.querySelectorAll('[data-panel]');
+clientButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    const id = button.dataset.client;
+    clientButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+    resultPanels.forEach((p) => { p.hidden = p.dataset.panel !== id; });
+    countUp(document.querySelector(`[data-panel="${id}"]`));
+    document.getElementById('results').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  });
+});
+
+// Each name's small video plays while you hover or focus it
+clientButtons.forEach((button) => {
+  const thumb = button.querySelector('video');
+  if (!thumb) return;
+  const play = () => { if (!reduceMotion) thumb.play().catch(() => {}); };
+  const stop = () => thumb.pause();
+  button.addEventListener('pointerenter', play);
+  button.addEventListener('pointerleave', stop);
+  button.addEventListener('focus', play);
+  button.addEventListener('blur', stop);
+});
+
+// Result numbers count up from 0 to their value, keeping the sign, % and commas.
+// Placeholders like [00] have no digits to count, so they are left alone.
+function countUp(panel) {
+  if (!panel || reduceMotion) return;
+  panel.querySelectorAll('.stat-num').forEach((el) => {
+    const final = el.dataset.final || el.textContent;
+    el.dataset.final = final;
+    const m = final.match(/^([^\d\[]*)([\d,]+)(.*)$/);
+    if (!m) return;
+    const target = Number(m[2].replace(/,/g, ''));
+    const start = performance.now();
+    const tick = (now) => {
+      const t = Math.min((now - start) / 1200, 1);
+      const value = Math.round(target * (1 - Math.pow(1 - t, 3)));
+      el.textContent = m[1] + (m[2].includes(',') ? value.toLocaleString('en-US') : value) + m[3];
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+}
+
+// The first panel counts up the first time it scrolls into view
+const resultsBox = document.getElementById('results');
+if (resultsBox) {
+  const firstView = new IntersectionObserver((entries) => {
+    if (!entries[0].isIntersecting) return;
+    firstView.disconnect();
+    countUp(resultsBox.querySelector('[data-panel]:not([hidden])'));
+  }, { threshold: 0.3 });
+  firstView.observe(resultsBox);
 }

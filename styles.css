@@ -819,3 +819,144 @@ figure { margin: 0; }
   .rail { overflow-x: auto; }
   .js .circle-mark path { stroke-dashoffset: 0; opacity: 1; }
 }
+
+/* =========================================================
+   Landing v2 (index.html): short hero, floating phones that
+   peek into the first screen, client names that switch results.
+   ========================================================= */
+.lp-hero {
+  padding-top: calc(var(--header-h) + clamp(32px, 6vh, 72px));
+  padding-bottom: clamp(32px, 5vh, 56px);
+  display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center;
+}
+.lp-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(52px, 8.4vw, 128px); line-height: 0.9; letter-spacing: -0.035em; }
+/* Hand-drawn loop that draws itself around "remember" once the page loads */
+.lp-circle { position: relative; display: inline-block; margin-left: 0.14em; }
+.lp-circle svg {
+  position: absolute; left: -7%; top: -12%; width: 114%; height: 128%; overflow: visible; pointer-events: none;
+  fill: none; stroke: var(--blue); stroke-width: 2.6; stroke-linecap: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1; animation: lp-draw 1.3s var(--ease-out) 0.5s forwards;
+}
+@keyframes lp-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .lp-circle svg { animation: none; stroke-dashoffset: 0; } }
+.lp-sub { margin: 0; max-width: 560px; font-size: 18px; line-height: 1.45; color: var(--ink-72); }
+.lp-cta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px; }
+.lp-proof { display: flex; align-items: center; gap: 10px; text-align: left; }
+.lp-proof p { margin: 0; font-size: 13px; line-height: 1.4; color: var(--ink-60); }
+.lp-proof strong { color: var(--ink); font-weight: 600; }
+.lp-faces { display: flex; }
+.lp-faces img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid var(--cream); }
+.lp-faces img + img { margin-left: -10px; }
+
+/* Phones: a dark bezel around each video, with a Reels-style overlay */
+.lp-phones {
+  width: min(100%, 1360px); margin-inline: auto; padding: 0 var(--gutter) 80px;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); align-items: start;
+}
+.phone {
+  position: relative; margin: 0; padding: 7px; aspect-ratio: 9 / 18;
+  border-radius: 40px; background: var(--night);
+  box-shadow: 0 28px 56px -24px rgba(13, 11, 31, 0.45);
+  animation: lp-float 7s ease-in-out infinite;
+}
+.phone:nth-child(even) { margin-top: 64px; }
+.phone:nth-child(2) { animation-delay: -1.4s; }
+.phone:nth-child(3) { animation-delay: -2.8s; }
+.phone:nth-child(4) { animation-delay: -4.2s; }
+.phone:nth-child(5) { animation-delay: -5.6s; }
+@keyframes lp-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+.phone video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 33px; background: #222; }
+.phone-ui {
+  position: absolute; inset: 7px; border-radius: 33px; overflow: hidden; pointer-events: none; color: #fff;
+  /* dark at top and bottom only, so the white UI stays readable on any frame */
+  background: linear-gradient(rgba(0,0,0,0.38), transparent 18%, transparent 62%, rgba(0,0,0,0.55));
+}
+.phone-island { position: absolute; top: 9px; left: 50%; width: 34%; height: 22px; translate: -50% 0; border-radius: 999px; background: #000; }
+.phone-top { position: absolute; top: 42px; left: 16px; margin: 0; font-size: 15px; font-weight: 600; }
+.phone-side { position: absolute; right: 12px; bottom: 76px; display: flex; flex-direction: column; gap: 16px; }
+.phone-side svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.phone-cap { position: absolute; left: 14px; right: 48px; bottom: 18px; margin: 0; font-size: 12px; line-height: 1.35; }
+.phone-cap b { display: block; font-size: 13px; font-weight: 600; }
+
+/* Clients: big names on black; the pressed one is full cream and underlined */
+.lp-clients { margin-top: 40px; padding: clamp(72px, 9vw, 112px) var(--gutter); background: var(--ink); color: var(--cream); }
+.lp-clients-inner { max-width: 1200px; margin-inline: auto; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.lp-label { margin: 0 0 24px; font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: rgba(255, 248, 241, 0.72); }
+.lp-client {
+  display: inline-flex; align-items: center; gap: 0.18em; padding: 0; border: 0; background: none; cursor: pointer;
+  font-family: var(--font-display); font-size: clamp(64px, 10vw, 148px); line-height: 0.92; letter-spacing: -0.035em;
+  color: rgba(255, 248, 241, 0.45); transition: color 180ms ease;
+}
+.lp-client[aria-pressed="true"] { color: var(--cream); }
+.lp-client[aria-pressed="true"] > :is(span:not(.lp-logo), em) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+.lp-client:focus-visible { outline: 2px solid var(--cream); outline-offset: 6px; }
+.lp-thumb { width: 0.62em; height: 0.82em; object-fit: cover; border-radius: 16px; background: #222; }
+/* Client logo, sized to the name beside it */
+.lp-logo { width: auto; height: 0.6em; object-fit: contain; }
+.lp-hint { margin: 20px 0 0; font-size: 14px; color: rgba(255, 248, 241, 0.72); }
+.lp-clients-body { margin: 8px 0 0; max-width: 520px; font-size: 18px; line-height: 1.45; color: rgba(255, 248, 241, 0.72); }
+
+/* Results sit inside the dark clients section, under a hairline */
+.lp-results {
+  max-width: 1200px; margin: clamp(56px, 7vw, 88px) auto 0; padding-top: clamp(48px, 6vw, 72px);
+  border-top: 1px solid rgba(255, 248, 241, 0.2); scroll-margin-top: var(--header-h);
+}
+.lp-results .label { color: rgba(255, 248, 241, 0.72); }
+.lp-results .stats li { border-top-color: rgba(255, 248, 241, 0.3); }
+.lp-results .stats span { color: rgba(255, 248, 241, 0.72); }
+.lp-stills-one { grid-template-columns: minmax(0, 220px); }
+.lp-results-top { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+.lp-h2 { margin: 0; font-size: clamp(40px, 5vw, 56px); font-weight: 600; letter-spacing: -1.5px; line-height: 1.12; }
+.lp-stills { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-top: 40px; }
+.lp-stills img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 36px; }
+
+.lp-fix { padding-top: clamp(72px, 9vw, 112px); display: flex; flex-wrap: wrap; gap: 16px; }
+.lp-fix > div { flex: 1 1 420px; border-radius: var(--radius-card); padding: clamp(28px, 4vw, 48px); }
+.lp-fix h2 { margin: 0 0 24px; font-size: 40px; letter-spacing: -0.02em; }
+.lp-fix ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px; }
+.lp-dark-card { background: var(--ink); color: var(--cream); }
+.lp-dark-card h2 { font-weight: 700; }
+.lp-dark-card ul { font-size: 19px; line-height: 1.4; }
+.lp-line-card { border: 1px solid var(--ash); }
+.lp-line-card h2 { font-weight: 600; }
+.lp-line-card ul { font-size: 17px; line-height: 1.45; color: var(--ink-72); }
+.lp-line-card strong { color: var(--ink); }
+
+.lp-call { padding-top: clamp(72px, 9vw, 112px); display: flex; flex-wrap: wrap; gap: 16px; }
+.lp-call-copy { flex: 1 1 420px; display: flex; flex-direction: column; gap: 16px; }
+.lp-call-list { flex: 1 1 480px; margin: 0; padding: 0; list-style: none; border: 1px solid var(--ash); border-radius: var(--radius-card); overflow: hidden; }
+.lp-call-list li { display: flex; gap: 16px; padding: 24px 28px; border-bottom: 1px solid var(--ash); }
+.lp-call-list li:last-child { border-bottom: 0; }
+.lp-call-list span { font-family: var(--font-display); font-size: 28px; line-height: 1; color: var(--blue); }
+.lp-call-list p { margin: 0; font-size: 17px; line-height: 1.4; }
+
+.lp-close { padding-block: clamp(96px, 12vw, 144px) 64px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+.lp-close-title { margin: 0; max-width: 900px; font-family: var(--font-display); font-weight: 400; font-size: clamp(48px, 7vw, 96px); line-height: 0.95; letter-spacing: -0.03em; }
+
+/* Phones: swipe sideways instead of shrinking five across */
+@media (max-width: 760px) {
+  .lp-phones { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 48px; }
+  .phone { flex: 0 0 62vw; scroll-snap-align: center; }
+  .phone:nth-child(even) { margin-top: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phone { animation: none; }
+}
+
+/* Nan Xiang result: one phone, same size as the hero phones */
+.lp-phone-one { width: min(240px, 62vw); margin-top: 40px; }
+
+/* Staggered scroll reveal: the box stays put, its children rise in one by one */
+.js [data-reveal].lp-stagger { opacity: 1; transform: none; }
+.js .lp-stagger > * {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
+}
+.js .lp-stagger.is-in > * { opacity: 1; transform: none; }
+.lp-stagger > :nth-child(2) { transition-delay: 90ms; }
+.lp-stagger > :nth-child(3) { transition-delay: 180ms; }
+.lp-stagger > :nth-child(4) { transition-delay: 270ms; }
+.lp-stagger > :nth-child(5) { transition-delay: 360ms; }
+@media (prefers-reduced-motion: reduce) {
+  .js .lp-stagger > * { opacity: 1; transform: none; transition: none; }
+}
