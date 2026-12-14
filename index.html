@@ -40,23 +40,27 @@
         </a>
 
         <nav class="desktop-nav" aria-label="Main navigation">
-          <a href="#work">Work</a>
-          <a href="#clients">Clients</a>
+          <a data-i18n href="#work">Work</a>
+          <a data-i18n href="#clients">Clients</a>
         </nav>
 
         <div class="header-actions">
-          <a class="btn btn-dark btn-chat" href="#contact">Let’s chat</a>
+          <select class="lang-select" id="lang-select" aria-label="Language / 語言">
+            <option value="en">English</option>
+            <option value="zh">中文</option>
+          </select>
+          <a data-i18n class="btn btn-dark btn-chat" href="#contact">Let’s chat</a>
           <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
             <span></span><span></span>
           </button>
         </div>
 
         <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
-          <a href="#work">Work</a>
-          <a href="#clients">Clients</a>
-          <a href="#call">The free call</a>
-          <a href="#contact">Contact</a>
-          <a href="https://calendar.app.google/xC5aTehPTgfjE6WX9" target="_blank" rel="noopener">Book My Free 20-Min Call</a>
+          <a data-i18n href="#work">Work</a>
+          <a data-i18n href="#clients">Clients</a>
+          <a data-i18n href="#call">The free call</a>
+          <a data-i18n href="#contact">Contact</a>
+          <a href="https://calendar.app.google/xC5aTehPTgfjE6WX9" target="_blank" rel="noopener" data-i18n>Book My Free 20-Min Call</a>
         </nav>
       </div>
     </header>
@@ -65,20 +69,20 @@
       <!-- HERO: short on purpose, so the phones below peek into the first screen -->
       <section class="lp-hero container" id="top" aria-labelledby="hero-title">
         <h1 id="hero-title" class="lp-title">
-          Ads and Reels that<br />they <span class="lp-circle">remember<svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M226 14C160 2 46 8 14 44c-26 30 30 58 132 58 92 0 150-20 146-50C288 22 220 8 150 10 104 12 70 18 52 26" /></svg></span>
+          <span data-i18n>Ads and Reels that</span><br /><span data-i18n>they</span> <span class="lp-circle"><span data-i18n>remember</span><svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M226 14C160 2 46 8 14 44c-26 30 30 58 132 58 92 0 150-20 146-50C288 22 220 8 150 10 104 12 70 18 52 26" /></svg></span>
         </h1>
-        <p class="lp-sub">We make the creative, run your Meta ads, and tell you every month what each new guest cost. For restaurants and local shops in New York.</p>
+        <p data-i18n class="lp-sub">We make the creative, run your Meta ads, and tell you every month what each new guest cost. For restaurants and local shops in New York.</p>
         <div class="lp-cta-row">
-          <a class="btn btn-cta btn-lg" href="https://calendar.app.google/xC5aTehPTgfjE6WX9" target="_blank" rel="noopener">Book my free 20-min call <span class="btn-arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-cta btn-lg" href="https://calendar.app.google/xC5aTehPTgfjE6WX9" target="_blank" rel="noopener"><span data-i18n>Book my free 20-min call</span> <span class="btn-arrow" aria-hidden="true">→</span></a>
           <div class="lp-proof">
-            <span class="lp-faces" aria-hidden="true">
-              <img src="media/posters/gyuzo-birthday-celebration.jpg" alt="" />
-              <img src="media/posters/gyuzo-meat-lovers-39.jpg" alt="" />
-            </span>
-            <p>Working with<br /><strong>Gyuzo BBQ · Nan Xiang Dumplings</strong></p>
+            <p class="lp-proof-label" data-i18n>Working with</p>
+            <div class="lp-proof-logos">
+              <a class="lp-proof-client" href="#clients" data-goto="gyuzo"><img src="media/logos/gyuzo.png" alt="" /><span data-i18n>Gyuzo BBQ</span></a>
+              <a class="lp-proof-client" href="#clients" data-goto="nanxiang"><img src="media/logos/nanxiang.png" alt="" /><span data-i18n>Nan Xiang Dumplings</span></a>
+            </div>
           </div>
         </div>
-        <p class="fine-print">On the call we look at your posts and ads with you. You leave with 3 fixes you can use this week, whether you hire us or not.</p>
+        <p data-i18n class="fine-print">On the call we look at your posts and ads with you. You leave with 3 fixes you can use this week, whether you hire us or not.</p>
       </section>
 
       <!-- WORK: floating phones, Nan Xiang in the middle -->
@@ -88,47 +92,52 @@
           <div class="phone-ui" aria-hidden="true">
             <span class="phone-island"></span><p class="phone-top">Reels</p>
             <span class="phone-side"><svg><use href="#i-heart" /></svg><svg><use href="#i-chat" /></svg><svg><use href="#i-send" /></svg></span>
-            <p class="phone-cap"><b>Gyuzo BBQ</b>Summer cocktails</p>
+            <p class="phone-cap" data-i18n><b>Gyuzo BBQ</b>Summer cocktails</p>
           </div>
+          <a class="phone-link" href="#clients" data-goto="gyuzo" aria-label="See Gyuzo BBQ results"></a>
         </figure>
         <figure class="phone">
           <video class="lazy-video" src="media/gyuzo-birthday-celebration.mp4" poster="media/posters/gyuzo-birthday-celebration.jpg" muted loop playsinline preload="none" aria-label="Birthday celebration at Gyuzo"></video>
           <div class="phone-ui" aria-hidden="true">
             <span class="phone-island"></span><p class="phone-top">Reels</p>
             <span class="phone-side"><svg><use href="#i-heart" /></svg><svg><use href="#i-chat" /></svg><svg><use href="#i-send" /></svg></span>
-            <p class="phone-cap"><b>Gyuzo BBQ</b>Birthday celebration</p>
+            <p class="phone-cap" data-i18n><b>Gyuzo BBQ</b>Birthday celebration</p>
           </div>
+          <a class="phone-link" href="#clients" data-goto="gyuzo" aria-label="See Gyuzo BBQ results"></a>
         </figure>
         <figure class="phone">
           <video class="lazy-video" src="media/nanxiang-baobae.mp4" poster="media/posters/nanxiang-baobae.jpg" muted loop playsinline preload="none" aria-label="Rainbow soup dumplings, Nan Xiang Dumplings"></video>
           <div class="phone-ui" aria-hidden="true">
             <span class="phone-island"></span><p class="phone-top">Reels</p>
             <span class="phone-side"><svg><use href="#i-heart" /></svg><svg><use href="#i-chat" /></svg><svg><use href="#i-send" /></svg></span>
-            <p class="phone-cap"><b>Nan Xiang Dumplings</b>Rainbow soup dumplings</p>
+            <p class="phone-cap" data-i18n><b>Nan Xiang Dumplings</b>Rainbow soup dumplings</p>
           </div>
+          <a class="phone-link" href="#clients" data-goto="nanxiang" aria-label="See Nan Xiang Dumplings results"></a>
         </figure>
         <figure class="phone">
           <video class="lazy-video" src="media/gyuzo-happy-hour-50off.mp4" poster="media/posters/gyuzo-happy-hour-50off.jpg" muted loop playsinline preload="none" aria-label="All-day happy hour at Gyuzo"></video>
           <div class="phone-ui" aria-hidden="true">
             <span class="phone-island"></span><p class="phone-top">Reels</p>
             <span class="phone-side"><svg><use href="#i-heart" /></svg><svg><use href="#i-chat" /></svg><svg><use href="#i-send" /></svg></span>
-            <p class="phone-cap"><b>Gyuzo BBQ</b>All-day happy hour</p>
+            <p class="phone-cap" data-i18n><b>Gyuzo BBQ</b>All-day happy hour</p>
           </div>
+          <a class="phone-link" href="#clients" data-goto="gyuzo" aria-label="See Gyuzo BBQ results"></a>
         </figure>
         <figure class="phone">
           <video class="lazy-video" src="media/gyuzo-meat-lovers-39.mp4" poster="media/posters/gyuzo-meat-lovers-39.jpg" muted loop playsinline preload="none" aria-label="Unlimited premium cuts for $39.50 at Gyuzo"></video>
           <div class="phone-ui" aria-hidden="true">
             <span class="phone-island"></span><p class="phone-top">Reels</p>
             <span class="phone-side"><svg><use href="#i-heart" /></svg><svg><use href="#i-chat" /></svg><svg><use href="#i-send" /></svg></span>
-            <p class="phone-cap"><b>Gyuzo BBQ</b>Unlimited premium cuts</p>
+            <p class="phone-cap" data-i18n><b>Gyuzo BBQ</b>Unlimited premium cuts</p>
           </div>
+          <a class="phone-link" href="#clients" data-goto="gyuzo" aria-label="See Gyuzo BBQ results"></a>
         </figure>
       </section>
 
       <!-- CLIENTS: each name is a button that swaps the results panel below -->
       <section class="lp-clients" id="clients" aria-labelledby="clients-title">
         <div class="lp-clients-inner">
-          <h2 id="clients-title" class="lp-label">Our clients</h2>
+          <h2 data-i18n id="clients-title" class="lp-label">Our clients</h2>
           <button class="lp-client" type="button" data-client="gyuzo" aria-pressed="true" aria-controls="results">
             <img class="lp-logo" src="media/logos/gyuzo.png" alt="" />
             <span>GYUZO</span>
@@ -139,21 +148,21 @@
             <em>NAN XIANG</em>
             <video class="lp-thumb" src="media/nanxiang-baobae.mp4" poster="media/posters/nanxiang-baobae.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
           </button>
-          <p class="lp-hint">Tap a name to see the results.</p>
-          <p class="lp-clients-body">Shot, edited and posted for your menu and your block. You approve everything before it goes live.</p>
+          <p data-i18n class="lp-hint">Tap a name to see the results.</p>
+          <p data-i18n class="lp-clients-body">Shot, edited and posted for your menu and your block. You approve everything before it goes live.</p>
         </div>
 
         <!-- RESULTS, in the same dark section: one panel per client, the names above show one at a time -->
         <div class="lp-results" id="results" aria-live="polite">
         <div data-panel="gyuzo">
           <div class="lp-results-top" data-reveal>
-            <p class="label">RESULT: March-September 2026</p>
-            <h2 class="lp-h2">Gyuzo Japanese BBQ</h2>
+            <p data-i18n class="label">RESULT: March-September 2026</p>
+            <h2 data-i18n class="lp-h2">Gyuzo Japanese BBQ</h2>
           </div>
           <ul class="stats lp-stagger" data-reveal>
-            <li><strong class="stat-num">−36%</strong><span>cost per new guest, $11.84 → $7.54</span></li>
-            <li><strong class="stat-num">+70%</strong><span>new guests from ads, on 8% more spend</span></li>
-            <li><strong class="stat-num">1,932</strong><span>guests added to a list they can reach for free</span></li>
+            <li><strong class="stat-num">−36%</strong><span data-i18n>cost per new guest, $11.84 → $7.54</span></li>
+            <li><strong class="stat-num">+70%</strong><span data-i18n>new guests from ads, on 8% more spend</span></li>
+            <li><strong class="stat-num">1,932</strong><span data-i18n>guests added to a list they can reach for free</span></li>
           </ul>
           <div class="lp-stills lp-stagger" data-reveal>
             <img src="media/posters/gyuzo-summer-cocktails.jpg" alt="Gyuzo summer cocktails" loading="lazy" />
@@ -167,7 +176,7 @@
         <div data-panel="nanxiang" hidden>
           <div class="lp-results-top">
             <p class="label" hidden>RESULT: [Month]–[Month] 2026</p>
-            <h2 class="lp-h2">Nan Xiang Dumplings</h2>
+            <h2 data-i18n class="lp-h2">Nan Xiang Dumplings</h2>
           </div>
           <ul class="stats" hidden>
             <li><strong class="stat-num">[00]%</strong><span>[result one]</span></li>
@@ -180,7 +189,7 @@
               <div class="phone-ui" aria-hidden="true">
                 <span class="phone-island"></span><p class="phone-top">Reels</p>
                 <span class="phone-side"><svg><use href="#i-heart" /></svg><svg><use href="#i-chat" /></svg><svg><use href="#i-send" /></svg></span>
-                <p class="phone-cap"><b>Nan Xiang Dumplings</b>Rainbow soup dumplings</p>
+                <p class="phone-cap" data-i18n><b>Nan Xiang Dumplings</b>Rainbow soup dumplings</p>
               </div>
             </figure>
           </div>
@@ -191,20 +200,20 @@
       <!-- PROBLEM: what owners feel, and what we fix -->
       <section class="lp-fix container lp-stagger" id="fix" data-reveal>
         <div class="lp-dark-card">
-          <h2>Sound familiar?</h2>
+          <h2 data-i18n>Sound familiar?</h2>
           <ul>
-            <li>→ Posting every day, but tables stay empty.</li>
-            <li>→ You boosted a post and can’t tell if it worked.</li>
-            <li>→ No time to film, edit and post.</li>
-            <li>→ Reports full of likes, nothing about guests.</li>
+            <li data-i18n>→ Posting every day, but tables stay empty.</li>
+            <li data-i18n>→ You boosted a post and can’t tell if it worked.</li>
+            <li data-i18n>→ No time to film, edit and post.</li>
+            <li data-i18n>→ Reports full of likes, nothing about guests.</li>
           </ul>
         </div>
         <div class="lp-line-card">
-          <h2>What we fix</h2>
+          <h2 data-i18n>What we fix</h2>
           <ul>
-            <li><strong>Reels people stop for.</strong> Shot and edited for your menu and your block.</li>
-            <li><strong>Meta ads aimed at your neighborhood.</strong> Not the whole city.</li>
-            <li><strong>One number every month:</strong> what each new guest cost you.</li>
+            <li data-i18n><strong>Reels people stop for.</strong> Shot and edited for your menu and your block.</li>
+            <li data-i18n><strong>Meta ads aimed at your neighborhood.</strong> Not the whole city.</li>
+            <li data-i18n><strong>One number every month:</strong> what each new guest cost you.</li>
           </ul>
         </div>
       </section>
@@ -212,29 +221,29 @@
       <!-- THE FREE CALL: what you leave with -->
       <section class="lp-call container" id="call">
         <div class="lp-call-copy" data-reveal>
-          <p class="label">THE FREE CALL</p>
-          <h2 class="lp-h2">20 minutes. You leave with fixes.</h2>
-          <p class="lp-sub">Keep them whether you hire us or not. You talk to Alex, who makes the work.</p>
+          <p data-i18n class="label">THE FREE CALL</p>
+          <h2 data-i18n class="lp-h2">20 minutes. You leave with fixes.</h2>
+          <p data-i18n class="lp-sub">Keep them whether you hire us or not. You talk to Alex, who makes the work.</p>
         </div>
         <ol class="lp-call-list lp-stagger" data-reveal>
-          <li><span>01</span><p><strong>Your last 10 posts.</strong> Which ones brought people in, and why.</p></li>
-          <li><span>02</span><p><strong>Your ads, if you run any.</strong> Who sees them and what a new guest costs.</p></li>
-          <li><span>03</span><p><strong>3 fixes for this week.</strong> Written down, yours to keep.</p></li>
+          <li><span>01</span><p data-i18n><strong>Your last 10 posts.</strong> Which ones brought people in, and why.</p></li>
+          <li><span>02</span><p data-i18n><strong>Your ads, if you run any.</strong> Who sees them and what a new guest costs.</p></li>
+          <li><span>03</span><p data-i18n><strong>3 fixes for this week.</strong> Written down, yours to keep.</p></li>
         </ol>
       </section>
 
       <!-- CLOSING -->
       <section class="lp-close container lp-stagger" id="contact" data-reveal>
-        <h2 class="lp-close-title">Let’s make your <em>brand</em> the talk of the block.</h2>
-        <p class="lp-sub">A free 20-minute call with Alex. We look at your posts and ads together, and you leave with 3 fixes for this week.</p>
-        <a class="btn btn-cta btn-lg" href="https://calendar.app.google/xC5aTehPTgfjE6WX9" target="_blank" rel="noopener">Book my free 20-min call <span class="btn-arrow" aria-hidden="true">→</span></a>
+        <h2 data-i18n class="lp-close-title">Let’s make your <em>brand</em> the talk of the block.</h2>
+        <p data-i18n class="lp-sub">A free 20-minute call with Alex. We look at your posts and ads together, and you leave with 3 fixes for this week.</p>
+        <a class="btn btn-cta btn-lg" href="https://calendar.app.google/xC5aTehPTgfjE6WX9" target="_blank" rel="noopener"><span data-i18n>Book my free 20-min call</span> <span class="btn-arrow" aria-hidden="true">→</span></a>
         <a class="ink-link" href="mailto:moxyart664@gmail.com">moxyart664@gmail.com ↗</a>
       </section>
     </main>
 
     <footer class="container site-footer">
-      <span>© 2026 Moxy.art</span>
-      <span>Brooklyn, NY · Creative marketing for local businesses</span>
+      <span data-i18n>© 2026 Moxy.art</span>
+      <span data-i18n>Brooklyn, NY · Creative marketing for local businesses</span>
     </footer>
   </body>
 </html>

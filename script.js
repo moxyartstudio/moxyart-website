@@ -1,5 +1,4 @@
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 // Batches scroll/resize work into one update per frame.
 const onFrame = (fn) => {
@@ -35,60 +34,9 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// ---------- Header turns cream after you start scrolling; hero fades away ----------
-// Styles are written straight onto the element (not via a CSS variable) so only
-// this element recalculates, not every word inside it.
+// ---------- Header turns cream after you start scrolling ----------
 const header = document.querySelector('.site-header');
-const hero = document.querySelector('.hero');
-const heroBody = document.querySelector('.hero-body');
-let lastHeroP = -1;
-onFrame(() => {
-  const y = window.scrollY;
-  header.classList.toggle('is-scrolled', y > 40);
-  if (reduceMotion || !hero) return;
-  // 0 at the top, 1 once the hero has mostly scrolled away.
-  const p = Math.min(Math.max(y / (hero.offsetHeight * 0.75), 0), 1);
-  if (Math.abs(p - lastHeroP) < 0.001) return;
-  lastHeroP = p;
-  heroBody.style.opacity = String(Math.max(1 - p * 1.2, 0));
-  heroBody.style.transform = `translateY(${(p * -80).toFixed(1)}px) scale(${(1 - p * 0.04).toFixed(4)})`;
-});
-
-// ---------- Hero: an extra color blob eases toward the pointer ----------
-if (finePointer && !reduceMotion && hero) {
-  const cursorBlob = hero.querySelector('.cursor-blob');
-  const aura = hero.querySelector('.aura');
-  let tx = 0, ty = 0, cx = 0, cy = 0, running = false;
-  const follow = () => {
-    // Moves 8% of the remaining distance each frame, so it trails the cursor with momentum.
-    cx += (tx - cx) * 0.08;
-    cy += (ty - cy) * 0.08;
-    cursorBlob.style.transform = `translate(${cx.toFixed(1)}px, ${cy.toFixed(1)}px) translate(-50%, -50%)`;
-    if (Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5) requestAnimationFrame(follow);
-    else running = false;
-  };
-  hero.addEventListener('pointermove', (e) => {
-    const box = aura.getBoundingClientRect();
-    tx = e.clientX - box.left;
-    ty = e.clientY - box.top;
-    hero.classList.add('has-pointer');
-    if (!running) {
-      running = true;
-      requestAnimationFrame(follow);
-    }
-  });
-  hero.addEventListener('pointerleave', () => hero.classList.remove('has-pointer'));
-}
-
-// ---------- Recent work: copy the cards once so the row loops without a gap ----------
-const railTrack = document.querySelector('.rail-track');
-const railSet = railTrack && railTrack.querySelector('.rail-set');
-if (railSet && !reduceMotion) {
-  const copy = railSet.cloneNode(true);
-  copy.setAttribute('aria-hidden', 'true');
-  copy.querySelectorAll('a, button, video').forEach((el) => el.setAttribute('tabindex', '-1'));
-  railTrack.appendChild(copy);
-}
+onFrame(() => header.classList.toggle('is-scrolled', window.scrollY > 40));
 
 // ---------- Reveal on scroll (with reduced motion it is a plain fade, see CSS) ----------
 const revealTargets = document.querySelectorAll('[data-reveal]');
@@ -133,125 +81,6 @@ if (reduceMotion) {
     { threshold: 0.25 }
   );
   videos.forEach((v) => player.observe(v));
-}
-
-// ---------- Showreel grows to full size as it scrolls in ----------
-const showreel = document.querySelector('[data-grow]');
-if (showreel && !reduceMotion) {
-  let lastGrow = -1;
-  onFrame(() => {
-    const rect = showreel.getBoundingClientRect();
-    const vh = window.innerHeight;
-    // 0 when its top enters the bottom of the screen, 1 when its top reaches 20% from the top.
-    const p = Math.min(Math.max((vh - rect.top) / (vh * 0.8), 0), 1);
-    if (Math.abs(p - lastGrow) < 0.001) return;
-    lastGrow = p;
-    showreel.style.transform = `scale(${(0.88 + p * 0.12).toFixed(4)})`;
-  });
-}
-
-// ---------- Reels tilt toward the pointer ----------
-if (finePointer && !reduceMotion) {
-  document.querySelectorAll('.tilt').forEach((card) => {
-    const media = card.querySelector('.media');
-    card.addEventListener('pointermove', (e) => {
-      const box = media.getBoundingClientRect();
-      const x = (e.clientX - box.left) / box.width - 0.5;
-      const y = (e.clientY - box.top) / box.height - 0.5;
-      media.style.transform = `perspective(900px) rotateX(${(y * -14).toFixed(2)}deg) rotateY(${(x * 14).toFixed(2)}deg)`;
-    });
-    card.addEventListener('pointerleave', () => {
-      media.style.transform = '';
-    });
-  });
-}
-
-// ---------- Services: one at a time, "Next" cycles through ----------
-const services = [
-  { title: 'Social Media Management', body: 'Keep your business active, engaging, and worth following. We handle content planning, creation, posting, and social strategy.', bg: 'linear-gradient(150deg, #ffb38a 0%, #ff9ec4 55%, #b8a6ff 100%)' },
-  { title: 'AI Photography & Video', body: 'Professional-looking product photography, food visuals, promotional videos, and creative campaigns — without the cost and complexity of traditional production.', bg: 'linear-gradient(150deg, #1b1a4a 0%, #006eff 60%, #b8a6ff 100%)' },
-  { title: 'Website Design & Development', body: 'Beautiful, easy-to-use websites designed to turn visitors into customers.', bg: 'linear-gradient(150deg, #b8a6ff 0%, #dfe3ff 50%, #006eff 100%)' },
-  { title: 'SEO, GEO & Local Search', body: 'Help customers discover your business on Google, Maps, and AI-powered search platforms.', bg: 'linear-gradient(150deg, #006eff 0%, #6fd3c1 55%, #ffe27a 100%)' },
-  { title: 'Advertising & Promotions', body: 'Targeted advertising, seasonal promotions, and creative campaigns designed to attract customers and generate interest.', bg: 'linear-gradient(150deg, #ffe27a 0%, #ffb38a 50%, #006eff 100%)' },
-  { title: 'Branding & Creative Design', body: 'Menus, posters, promotional materials, and visual identities that make your business look as good as the experience you deliver.', bg: 'linear-gradient(150deg, #000000 0%, #2a2350 60%, #ff9ec4 100%)' },
-];
-// Homepage shows clients in the same carousel. shortcut: clients 2–4 have one-line bodies until Alex sends what we did for them.
-const clients = [
-  { name: 'Gyuzo BBQ', title: 'Marketing', body: 'Keep your business active, engaging, and worth following. We handle content planning, creation, posting, and social strategy.', bg: 'linear-gradient(150deg, #ffb38a 0%, #ff9ec4 55%, #b8a6ff 100%)' },
-  { name: 'Nan Xiang Dumplings', title: 'AI video', body: 'AI videos made for Nan Xiang Dumplings.', bg: 'linear-gradient(150deg, #1b1a4a 0%, #006eff 60%, #b8a6ff 100%)' },
-  { name: 'MuSa Bar', title: 'Reels', body: 'Instagram Reels made for MuSa Bar.', bg: 'linear-gradient(150deg, #b8a6ff 0%, #dfe3ff 50%, #006eff 100%)' },
-  { name: 'Devil Chicken', title: 'TikTok', body: 'TikTok videos made for Devil Chicken bubble tea.', bg: 'linear-gradient(150deg, #ffe27a 0%, #ffb38a 50%, #006eff 100%)' },
-];
-const svcSection = document.querySelector('.services');
-if (svcSection) {
-  const part = (name) => svcSection.querySelector(`[data-svc="${name}"]`);
-  const items = svcSection.dataset.set === 'clients' ? clients : services;
-  let index = 0;
-  let swapTimer = 0;
-  const show = (i) => {
-    const s = items[i];
-    part('count').textContent = String(i + 1);
-    part('n').textContent = s.name || String(i + 1).padStart(2, '0');
-    part('title').textContent = s.title;
-    part('body').textContent = s.body;
-    part('media').style.setProperty('--bg', s.bg);
-  };
-  part('next').addEventListener('click', () => {
-    index = (index + 1) % items.length;
-    if (reduceMotion) {
-      show(index);
-      return;
-    }
-    // Fast clicks never wait: each one restarts the short exit and lands on the latest service.
-    clearTimeout(swapTimer);
-    svcSection.classList.add('is-swapping');
-    swapTimer = setTimeout(() => {
-      show(index);
-      svcSection.classList.remove('is-swapping');
-    }, 150);
-  });
-}
-
-// ---------- "Your business is unique": words light up in reading order as you scroll ----------
-const manifesto = document.querySelector('[data-manifesto]');
-if (manifesto) {
-  const units = [];
-  [...manifesto.childNodes].forEach((node) => {
-    if (node.nodeType === Node.TEXT_NODE) {
-      const frag = document.createDocumentFragment();
-      node.textContent.split(/(\s+)/).forEach((piece) => {
-        if (!piece) return;
-        if (/^\s+$/.test(piece)) {
-          frag.appendChild(document.createTextNode(' '));
-        } else {
-          const span = document.createElement('span');
-          span.className = 'w';
-          span.textContent = piece;
-          frag.appendChild(span);
-          units.push(span);
-        }
-      });
-      node.replaceWith(frag);
-    } else if (node.nodeType === Node.ELEMENT_NODE) {
-      node.classList.add('w');
-      units.push(node);
-    }
-  });
-
-  if (reduceMotion) {
-    units.forEach((u) => u.classList.add('on'));
-  } else {
-    onFrame(() => {
-      const rect = manifesto.getBoundingClientRect();
-      const vh = window.innerHeight;
-      // 0 when the text's top reaches 85% of the screen, 1 when its bottom reaches 45%.
-      const start = vh * 0.85;
-      const end = vh * 0.45;
-      const progress = Math.min(Math.max((start - rect.top) / (start - end + rect.height), 0), 1);
-      const count = Math.round(progress * units.length);
-      units.forEach((u, i) => u.classList.toggle('on', i < count));
-    });
-  }
 }
 
 // ---------- Client names switch the results panel below them ----------
@@ -309,4 +138,100 @@ if (resultsBox) {
     countUp(resultsBox.querySelector('[data-panel]:not([hidden])'));
   }, { threshold: 0.3 });
   firstView.observe(resultsBox);
+}
+
+// Hero logo tiles and floating phones open that client's results (the client button scrolls there)
+document.querySelectorAll('[data-goto]').forEach((link) => {
+  link.addEventListener('click', (e) => {
+    const button = document.querySelector(`[data-client="${link.dataset.goto}"]`);
+    if (!button) return;
+    e.preventDefault();
+    button.click();
+  });
+});
+
+// ---------- English / 中文 ----------
+// Each [data-i18n] element keeps its English HTML; Chinese is looked up by that English text.
+// To change a translation, edit the right-hand side below. If the English changes, update its key too
+// (an unmatched element just stays in English).
+const ZH = {
+  'Work': '作品',
+  'Clients': '客戶',
+  'Let’s chat': '聊聊',
+  'The free call': '免費通話',
+  'Contact': '聯絡我們',
+  'Book My Free 20-Min Call': '預約免費 20 分鐘通話',
+  'Book my free 20-min call': '預約免費 20 分鐘通話',
+  'Ads and Reels that': '廣告與 Reels，',
+  'they': '讓客人',
+  'remember': '記得住',
+  'We make the creative, run your Meta ads, and tell you every month what each new guest cost. For restaurants and local shops in New York.':
+    '我們製作內容、投放 Meta 廣告，每個月告訴你每位新客人的成本。專為紐約的餐廳與在地小店打造。',
+  'Working with': '合作客戶',
+  'Gyuzo BBQ': '牛蔵燒肉',
+  'Nan Xiang Dumplings': '南翔',
+  'On the call we look at your posts and ads with you. You leave with 3 fixes you can use this week, whether you hire us or not.':
+    '通話中我們會和你一起看你的貼文和廣告。不論是否聘用我們，你都會帶走 3 個這週就能用的改進方法。',
+  '<b>Gyuzo BBQ</b>Summer cocktails': '<b>牛蔵燒肉</b>夏日調酒',
+  '<b>Gyuzo BBQ</b>Birthday celebration': '<b>牛蔵燒肉</b>生日慶祝',
+  '<b>Nan Xiang Dumplings</b>Rainbow soup dumplings': '<b>南翔</b>彩虹小籠包',
+  '<b>Gyuzo BBQ</b>All-day happy hour': '<b>牛蔵燒肉</b>全天歡樂時光',
+  '<b>Gyuzo BBQ</b>Unlimited premium cuts': '<b>牛蔵燒肉</b>頂級肉品吃到飽',
+  'Our clients': '我們的客戶',
+  'Tap a name to see the results.': '點選名稱查看成果。',
+  'Shot, edited and posted for your menu and your block. You approve everything before it goes live.':
+    '依照你的菜單和街區拍攝、剪輯並發布。每則內容上線前都由你確認。',
+  'RESULT: March-September 2026': '成果：2026 年 3 月至 9 月',
+  'Gyuzo Japanese BBQ': '牛蔵日式燒肉',
+  'cost per new guest, $11.84 → $7.54': '每位新客人的成本，$11.84 → $7.54',
+  'new guests from ads, on 8% more spend': '廣告帶來的新客人，預算只多 8%',
+  'guests added to a list they can reach for free': '位客人加入名單，之後可免費聯繫',
+  'Sound familiar?': '是不是很熟悉？',
+  '→ Posting every day, but tables stay empty.': '→ 每天發文，座位還是空的。',
+  '→ You boosted a post and can’t tell if it worked.': '→ 加推了貼文，卻不知道有沒有效。',
+  '→ No time to film, edit and post.': '→ 沒時間拍攝、剪輯和發布。',
+  '→ Reports full of likes, nothing about guests.': '→ 報告只有按讚數，沒有客人數。',
+  'What we fix': '我們幫你解決',
+  '<strong>Reels people stop for.</strong> Shot and edited for your menu and your block.':
+    '<strong>讓人停下來看的 Reels。</strong>依照你的菜單和街區拍攝剪輯。',
+  '<strong>Meta ads aimed at your neighborhood.</strong> Not the whole city.':
+    '<strong>鎖定你附近街區的 Meta 廣告。</strong>而不是整個城市。',
+  '<strong>One number every month:</strong> what each new guest cost you.':
+    '<strong>每個月一個數字：</strong>每位新客人花了你多少。',
+  'THE FREE CALL': '免費通話',
+  '20 minutes. You leave with fixes.': '20 分鐘，帶走實用的改進方法。',
+  'Keep them whether you hire us or not. You talk to Alex, who makes the work.':
+    '不論是否聘用我們，方法都歸你。和你通話的是 Alex，也就是親自製作內容的人。',
+  '<strong>Your last 10 posts.</strong> Which ones brought people in, and why.':
+    '<strong>你最近的 10 則貼文。</strong>哪些真的帶來客人，以及原因。',
+  '<strong>Your ads, if you run any.</strong> Who sees them and what a new guest costs.':
+    '<strong>你的廣告（如果有投放）。</strong>誰看到了，每位新客人的成本是多少。',
+  '<strong>3 fixes for this week.</strong> Written down, yours to keep.':
+    '<strong>這週就能用的 3 個改進方法。</strong>寫下來給你，歸你所有。',
+  'Let’s make your <em>brand</em> the talk of the block.': '讓你的<em>品牌</em>成為街坊熱議的話題。',
+  'A free 20-minute call with Alex. We look at your posts and ads together, and you leave with 3 fixes for this week.':
+    '和 Alex 免費通話 20 分鐘。我們一起看你的貼文和廣告，你會帶走 3 個這週就能用的改進方法。',
+  '© 2026 Moxy.art': '© 2026 Moxy.art',
+  'Brooklyn, NY · Creative marketing for local businesses': '紐約布魯克林 · 為在地商家打造的創意行銷',
+};
+const i18nEls = [...document.querySelectorAll('[data-i18n]')].map((el) => ({
+  el,
+  en: el.innerHTML,
+  key: el.innerHTML.replace(/\s+/g, ' ').trim(),
+}));
+const enTitle = document.title;
+const setLang = (lang) => {
+  const zh = lang === 'zh';
+  i18nEls.forEach(({ el, en, key }) => { el.innerHTML = zh && ZH[key] ? ZH[key] : en; });
+  document.documentElement.lang = zh ? 'zh-Hant' : 'en';
+  document.title = zh ? 'Moxy.art · 紐約餐廳與在地小店的廣告與 Reels' : enTitle;
+  try { localStorage.setItem('lang', lang); } catch (e) { /* private mode: just don't remember */ }
+};
+const langSelect = document.getElementById('lang-select');
+if (langSelect) {
+  let saved = 'en';
+  try { saved = localStorage.getItem('lang') || 'en'; } catch (e) { /* ignore */ }
+  langSelect.value = saved;
+  if (saved === 'zh') setLang('zh');
+  langSelect.addEventListener('change', () => setLang(langSelect.value));
 }
