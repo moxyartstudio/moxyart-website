@@ -30,12 +30,12 @@ Owners see the site after a referral, a social post or a search for "restaurant 
 - Name: MoxyArt Studio (site title "Moxy.art").
 - Brand colour: voltage blue #006eff is used only for action (buttons, the hero circle, numbers). Ink and cream carry the rest.
 - Typography: Instrument Serif for display, DM Sans for everything else.
-- Rules: no emoji, no exclamation marks, never invent numbers, no price or ROI in the hero.
+- Rules: no emoji, no exclamation marks, never invent numbers, no price or ROI in the hero, except the one approved Gyuzo result line (cost per new guest down 36%).
 - Logos for Gyuzo and Nan Xiang are approved and may be used as shown.
 
 ## Evidence on Hand
 - Gyuzo BBQ, March to September 2026: cost per new guest down 36% ($11.84 to $7.54); new guests from ads up 70% on 8% more spend; 1,932 guests added to a list they can reach for free. Approved for public use.
-- Gyuzo Reels: 5 vertical videos with posters in `media/`.
+- Gyuzo Reels: 4 vertical videos with posters in `media/`.
 - Nan Xiang Dumplings: 1 vertical video (`media/nanxiang-baobae.mp4`), logo (`media/logos/nanxiang.png`). No approved results yet.
 - No approved client quotes. Do not add testimonials.
 

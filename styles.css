@@ -380,7 +380,7 @@ html { scroll-behavior: auto; }
   display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center;
 }
 .lp-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(52px, 8.4vw, 128px); line-height: 0.9; letter-spacing: -0.035em; }
-/* Hand-drawn loop that draws itself around "remember" once the page loads */
+/* Hand-drawn loop that draws itself around "convert" once the page loads */
 .lp-circle { position: relative; display: inline-block; margin-left: 0.14em; }
 .lp-circle svg {
   position: absolute; left: -7%; top: -12%; width: 114%; height: 128%; overflow: visible; pointer-events: none;
@@ -392,24 +392,29 @@ html { scroll-behavior: auto; }
 .lp-circle svg { animation: none; stroke-dashoffset: 0; }
 }
 .lp-sub { margin: 0; max-width: 560px; font-size: 18px; line-height: 1.45; color: var(--ink-72); }
-.lp-cta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px; }
+.lp-offer { display: flex; align-items: center; gap: 12px; max-width: 400px; text-align: left; }
+.lp-offer p { margin: 0; font-size: 13px; line-height: 1.4; color: var(--ink-60); }
+.lp-offer strong { display: block; text-wrap: balance; font-size: 15px; font-weight: 600; color: var(--ink); }
+.lp-face { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: var(--lilac); font-family: var(--font-display); font-size: 24px; }
+.lp-proof-result { padding: 4px 0; font-size: 14px; color: var(--ink-72); text-decoration: underline; text-decoration-color: rgba(0, 0, 0, 0.25); text-underline-offset: 4px; }
+.lp-proof-result strong { color: var(--blue-cta); }
 /* "Working with": dark tiles so the client logos read clearly; each one jumps to that client's results */
-.lp-proof { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.lp-proof { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .lp-proof-label { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-60); }
-.lp-proof-logos { display: flex; flex-wrap: wrap; gap: 10px; }
+.lp-proof-logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .lp-proof-client {
-  display: flex; align-items: center; gap: 10px; padding: 6px 16px 6px 8px; border-radius: 14px;
-  background: var(--ink); color: var(--cream); font-size: 14px; font-weight: 600;
+  display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 14px 4px 8px; border-radius: 12px;
+  background: var(--ink); color: var(--cream); font-size: 13px; font-weight: 600;
   transition: transform 180ms var(--ease-out), background-color 180ms ease;
 }
-.lp-proof-client img { height: 40px; width: 40px; object-fit: contain; }
+.lp-proof-client img { height: 32px; width: 32px; object-fit: contain; }
 .lp-proof-client:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) {
 .lp-proof-client:hover { transform: translateY(-2px); background: #1c1c1c; }
 }
 
 /* Phones: a dark bezel around each video, with a Reels-style overlay */
-.lp-phones {
+.lp-stage {
   width: min(100%, 1360px); margin-inline: auto; padding: 0 var(--gutter) 80px;
   display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); align-items: start;
 }
@@ -495,12 +500,54 @@ html { scroll-behavior: auto; }
 
 /* Phones: swipe sideways instead of shrinking five across */
 @media (max-width: 760px) {
-.lp-phones { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 48px; }
+.lp-stage { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 48px; }
   .phone { flex: 0 0 62vw; scroll-snap-align: center; }
   .phone:nth-child(even) { margin-top: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
 .phone { animation: none; }
+}
+
+/* Orbit: script.js turns the phones slowly. Per phone it sets --x (-1 left, 1 right) and --d (0 far, 1 near).
+   Without JS or with reduced motion, the plain row above stays. */
+@media (prefers-reduced-motion: no-preference) {
+.js .lp-phones {
+    --w: min(24svh, 44vw, 260px); --rx: min(45vw, var(--w) * 2.6); --ry: calc(var(--w) * 1.1);
+    /* The far phones rise 0.6w above the front one, so this lets them sit beside the hero copy */
+    margin-top: calc(24px - var(--w) * 0.6); pointer-events: none;
+  }
+  .js .lp-stage {
+    position: relative; display: block; width: 100%; height: calc(var(--w) * 2.6 + 48px); padding: 0; overflow-x: clip;
+  }
+  .js .lp-stage::before {
+    content: ""; position: absolute; left: calc(50% - var(--rx)); bottom: calc(48px + var(--w));
+    width: calc(var(--rx) * 2); height: var(--ry); border: 1.5px solid rgba(0, 0, 0, 0.16); border-radius: 50%;
+  }
+  .js .lp-stage .phone {
+    position: absolute; left: calc(50% - var(--w) / 2); bottom: 48px; width: var(--w); margin: 0; pointer-events: auto;
+    transform: translate(calc(var(--x, 0) * var(--rx)), calc((var(--d, 1) - 1) * var(--ry))) scale(calc(0.5 + 0.5 * var(--d, 1)));
+    /* Dissolves at the very back, where it would pass behind the hero copy */
+    opacity: calc((var(--d, 1) - 0.03) * 16);
+  }
+  /* Smaller phones, smaller Reels overlay */
+  .js .lp-stage .phone-top { top: 38px; font-size: 13px; }
+  .js .lp-stage .phone-side { bottom: 64px; gap: 12px; }
+  .js .lp-stage .phone-side svg { width: 19px; height: 19px; }
+  .js .lp-stage .phone-cap { right: 14px; bottom: 14px; font-size: 11px; }
+  .js .lp-stage .phone-cap b { font-size: 12px; }
+  /* Far phones fade toward the page color */
+  .js .lp-stage .phone::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--cream); pointer-events: none;
+    opacity: calc((1 - var(--d, 1)) * 0.6);
+  }
+  /* The copy sits above the ring, but lets clicks through to the phones beside it */
+  .js .lp-hero { position: relative; z-index: 1; padding-bottom: 0; pointer-events: none; }
+  .js .lp-hero > * { pointer-events: auto; }
+  /* Narrow screens: no room beside the copy, so the far phones start below it and stay visible */
+  @media (max-width: 1000px) {
+    .js .lp-phones { margin-top: 24px; }
+    .js .lp-stage .phone { opacity: 1; }
+  }
 }
 
 /* Nan Xiang result: one phone, same size as the hero phones */
@@ -522,7 +569,7 @@ html { scroll-behavior: auto; }
 }
 
 /* Floating phones: the whole phone is a link to its client's results */
-.phone-link { position: absolute; inset: 0; z-index: 2; border-radius: 40px; }
+.phone-link { -webkit-touch-callout: none; position: absolute; inset: 0; z-index: 2; border-radius: 40px; }
 .phone-link:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 
 /* Language dropdown in the header */
@@ -541,7 +588,7 @@ html:lang(zh-Hant) {
 }
 html:lang(zh-Hant) :is(.lp-title, .lp-close-title, .lp-h2, .lp-fix h2) { letter-spacing: 0; line-height: 1.15; }
 html:lang(zh-Hant) .lp-title { font-size: clamp(44px, 7.4vw, 112px); }
-/* Small phones: the menu already has the booking link, so drop "Let's chat" to make room for the language picker */
+/* Small phones: the menu already has the booking link, so drop the header button to make room for the language picker */
 @media (max-width: 480px) {
 .header-actions .btn-chat { display: none; }
 }
